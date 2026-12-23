@@ -236,6 +236,24 @@ final class AgentTypeTests: XCTestCase {
         XCTAssertTrue(agent.readsSharedCanonicalDirectory)
     }
 
+    // MARK: - Rovo CLI Agent Properties
+
+    /// Decode the stored identifier separately from the shorter executable name.
+    /// XCTUnwrap fails the test if the enum cannot recover a saved assignment.
+    func testRovoCLIProperties() throws {
+        let agent = try XCTUnwrap(AgentType(rawValue: "rovo-cli"))
+        XCTAssertEqual(agent.displayName, "Rovo CLI")
+        XCTAssertEqual(agent.detectCommand, "rovo")
+        XCTAssertEqual(agent.configDirectoryPath, "~/.rovo")
+        XCTAssertEqual(agent.skillsDirectoryPath, "~/.rovo/skills")
+        XCTAssertEqual(agent.iconName, "r.circle")
+        XCTAssertEqual(agent.brandColor, "blue")
+
+        // A Rovo assignment needs its own link to a SkillDeck-managed skill.
+        XCTAssertTrue(agent.additionalReadableSkillsDirectories.isEmpty)
+        XCTAssertFalse(agent.readsSharedCanonicalDirectory)
+    }
+
     // MARK: - Canonical Directory Matching
 
     /// The canonical-directory check must not depend on whether the directory currently exists.
@@ -297,7 +315,7 @@ final class AgentTypeTests: XCTestCase {
             [
                 "claude-code", "codex", "copilot-cli", "opencode", "pi",
                 "cursor", "kiro", "codebuddy", "trae", "qoder", "qclaw", "workbuddy",
-                "gemini-cli", "antigravity", "openclaw",
+                "gemini-cli", "antigravity", "openclaw", "rovo-cli",
             ]
         )
     }
@@ -307,7 +325,7 @@ final class AgentTypeTests: XCTestCase {
     /// Verify the total number of supported agents
     /// This test catches accidental removal of agent cases
     func testAllCasesCount() {
-        // 15 agents: claudeCode, codex, geminiCLI, copilotCLI, openCode, antigravity, cursor, kiro, codeBuddy, openClaw, trae, qoder, qclaw, workbuddy, pi
-        XCTAssertEqual(AgentType.allCases.count, 15)
+        // 16 agents: claudeCode, codex, geminiCLI, copilotCLI, openCode, antigravity, cursor, kiro, codeBuddy, openClaw, trae, qoder, qclaw, workbuddy, pi, rovoCLI
+        XCTAssertEqual(AgentType.allCases.count, 16)
     }
 }

@@ -22,6 +22,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
     case geminiCLI = "gemini-cli"
     case antigravity = "antigravity"   // Antigravity: Google's AI coding agent (https://antigravity.google)
     case openClaw = "openclaw"             // OpenClaw: AI coding assistant with ClawHub registry (https://openclaw.ai)
+    case rovoCLI = "rovo-cli"
 
     // Identifiable protocol requirement (similar to Java's Comparable), needed for SwiftUI list rendering
     var id: String { rawValue }
@@ -43,6 +44,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .qclaw: "QClaw"
         case .workbuddy: "WorkBuddy"
         case .pi: "Pi"
+        case .rovoCLI: "Rovo CLI"
         }
     }
 
@@ -65,6 +67,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .qclaw: "mint"
         case .workbuddy: "yellow"
         case .pi: "slate"
+        case .rovoCLI: "blue"
         }
     }
 
@@ -86,12 +89,13 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .qoder: "q.circle"                     // Letter Q icon for Qoder
         case .qclaw: "hand.raised.circle"            // Hand/claw icon for QClaw
         case .workbuddy: "w.circle"                 // Letter W icon for WorkBuddy
+        case .rovoCLI: "r.circle"
         case .pi: "p.circle"                        // Letter P icon for Pi
         }
     }
 
     /// Bundled brand logo file (SVG, no extension) in Resources/AgentIcons.
-    /// Returns nil when no public logo exists (QClaw), letting the UI fall back to `iconName`.
+    /// Returns nil when no logo is bundled, letting the UI fall back to `iconName`.
     var iconResourceName: String? {
         switch self {
         case .claudeCode: "AgentClaudeCode"
@@ -106,7 +110,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "AgentOpenClaw"
         case .trae: "AgentTrae"
         case .qoder: "AgentQoder"
-        case .qclaw: nil
+        case .qclaw, .rovoCLI: nil
         case .workbuddy: "AgentWorkBuddy"
         case .pi: "AgentPi"
         }
@@ -157,6 +161,10 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
             return "~/.qclaw/skills"                        // QClaw AI assistant skills directory
         case .workbuddy:
             return "~/.workbuddy/skills"                    // WorkBuddy AI assistant skills directory
+        case .rovoCLI:
+            // The standalone rovo executable uses a different home from the older acli plugin.
+            // https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta
+            return "~/.rovo/skills"
         case .pi:
             return "~/.pi/agent/skills"                     // Pi agent-directory skills (https://pi.dev/docs/latest/configuration)
         }
@@ -186,6 +194,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .qclaw: "~/.qclaw"
         case .workbuddy: "~/.workbuddy"
         case .pi: "~/.pi/agent"
+        case .rovoCLI: "~/.rovo"
         }
     }
 
@@ -207,6 +216,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .qclaw: "qclaw"
         case .workbuddy: "workbuddy"
         case .pi: "pi"
+        case .rovoCLI: "rovo"
         }
     }
 

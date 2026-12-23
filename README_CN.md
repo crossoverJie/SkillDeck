@@ -33,7 +33,7 @@
 
 ## 功能特性
 
-- **多代理支持** — Claude Code、Codex、Copilot CLI、OpenCode、Pi、Cursor、Kiro、CodeBuddy、Trae、Qoder、QClaw、WorkBuddy、Gemini CLI、Antigravity、OpenClaw
+- **多代理支持** — Claude Code、Codex、Copilot CLI、OpenCode、Pi、Cursor、Kiro、CodeBuddy、Trae、Qoder、QClaw、WorkBuddy、Gemini CLI、Antigravity、OpenClaw、Rovo CLI
 - **技能市场浏览** — 浏览 [skills.sh](https://skills.sh) 排行榜，并针对 OpenClaw 浏览 ClawHub 市场，支持搜索、排序和筛选
 - **统一仪表盘** — 所有技能集中在一个 macOS 原生三栏视图中
 - **技能使用统计** — 统计每个技能在 Codex、Claude Code 和 Copilot CLI 中的调用次数，并支持按使用量排序，快速找出并清理长期不用的技能
@@ -41,7 +41,7 @@
 - **更新检测** — 检测远程更改，一键拉取更新
 - **SKILL.md 编辑器** — 分栏式表单 + Markdown 编辑器，支持实时预览
 - **代理分配** — 通过符号链接管理，切换技能安装到指定代理
-- **全局禁用 / 启用** — 一个开关即可让全部 15 个 Agent 同时看不到某个技能（把 `SKILL.md` 重命名为 `.SKILL.md.disabled`），保留已有分配便于快速 A/B 对比，重新启用后自动恢复。v1 限制：仅支持 `~/.agents/skills/<id>` 内的规范全局技能（外部软链目标、Agent 目录内技能、存在真实副本的技能会被拒绝并给出替代方案）；隐藏标记是内容的唯一副本，切勿删除；禁用期间请勿运行 `npx skills update`。详见 [docs/FEATURES.md](docs/FEATURES.md#global-disable--enable--v1-limitations)。
+- **全局禁用 / 启用** — 一个开关即可让全部 16 个 Agent 同时看不到某个技能（把 `SKILL.md` 重命名为 `.SKILL.md.disabled`），保留已有分配便于快速 A/B 对比，重新启用后自动恢复。v1 限制：仅支持 `~/.agents/skills/<id>` 内的规范全局技能（外部软链目标、Agent 目录内技能、存在真实副本的技能会被拒绝并给出替代方案）；隐藏标记是内容的唯一副本，切勿删除；禁用期间请勿运行 `npx skills update`。详见 [docs/FEATURES.md](docs/FEATURES.md#global-disable--enable--v1-limitations)。
 - **应用设置** — 支持全局字体设置和代理网络配置（HTTPS / SOCKS5、Keychain 凭证、绕过列表）
 - **国际化** — 完整支持英文和简体中文界面，可在应用内切换语言
 - **中文翻译** — 界面语言设为中文时，技能文档段落自动翻译为中文（需要 macOS 26+）
@@ -107,6 +107,7 @@ swift test
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `~/.gemini/skills/` | `gemini` 二进制文件 + `~/.gemini/` 目录 | 仅自身目录 |
 | [Antigravity](https://antigravity.google) | `~/.gemini/antigravity/skills/` | `antigravity` 二进制文件 | 仅自身目录 |
 | [OpenClaw](https://openclaw.ai) | `~/.openclaw/skills/` | `openclaw` 二进制文件 | 仅自身目录 |
+| [Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) | `~/.rovo/skills/` | `rovo` 二进制文件 | 仅自身目录 |
 
 ## 架构
 
