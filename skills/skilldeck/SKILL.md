@@ -11,7 +11,7 @@ allowed-tools: Bash, Read, Write
 
 Manage AI coding agent skills through natural language. This skill teaches you how to install, update, delete, and assign skills using SkillDeck's filesystem conventions.
 
-SkillDeck is a macOS GUI app that manages skills across 15 AI agents. Skills are stored as directories containing `SKILL.md` files. This skill lets you perform the same operations from the terminal.
+SkillDeck is a macOS GUI app that manages skills across 16 AI agents. Skills are stored as directories containing `SKILL.md` files. This skill lets you perform the same operations from the terminal.
 
 ## Filesystem Layout
 
@@ -37,6 +37,7 @@ SkillDeck is a macOS GUI app that manages skills across 15 AI agents. Skills are
 ~/.kiro/skills/                # Kiro skills
 ~/.codebuddy/skills/           # CodeBuddy skills
 ~/.openclaw/skills/            # OpenClaw skills
+~/.rovo/skills/                # Rovo CLI skills
 ~/.trae/skills/                # Trae skills
 ~/.qoder/skills/               # Qoder skills (also reads ~/.agents/skills/ by default)
 ~/.qclaw/skills/               # QClaw skills
@@ -79,6 +80,7 @@ declare -A AGENT_DIRS=(
   ["kiro"]="$HOME/.kiro/skills"
   ["codebuddy"]="$HOME/.codebuddy/skills"
   ["openclaw"]="$HOME/.openclaw/skills"
+  ["rovo"]="$HOME/.rovo/skills"
   ["trae"]="$HOME/.trae/skills"
   ["qoder"]="$HOME/.qoder/skills"
   ["qclaw"]="$HOME/.qclaw/skills"
@@ -146,7 +148,7 @@ These reusable snippets are referenced in the operations below.
 ### List all agent skills directories
 
 ```bash
-# All 15 agent skills directories (for symlink scanning)
+# All 16 agent skills directories (for symlink scanning)
 ALL_AGENT_SKILLS=(
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
@@ -158,6 +160,7 @@ ALL_AGENT_SKILLS=(
   "$HOME/.kiro/skills"
   "$HOME/.codebuddy/skills"
   "$HOME/.openclaw/skills"
+  "$HOME/.rovo/skills"
   "$HOME/.trae/skills"
   "$HOME/.qoder/skills"
   "$HOME/.qclaw/skills"
@@ -297,6 +300,7 @@ declare -A AGENT_DIRS=(
   ["kiro"]="$HOME/.kiro/skills"
   ["codebuddy"]="$HOME/.codebuddy/skills"
   ["openclaw"]="$HOME/.openclaw/skills"
+  ["rovo"]="$HOME/.rovo/skills"
   ["trae"]="$HOME/.trae/skills"
   ["qoder"]="$HOME/.qoder/skills"
   ["qclaw"]="$HOME/.qclaw/skills"
@@ -399,6 +403,7 @@ ALL_AGENT_SKILLS=(
   "$HOME/.copilot/skills" "$HOME/.config/opencode/skills" "$HOME/.gemini/antigravity/skills"
   "$HOME/.cursor/skills" "$HOME/.kiro/skills" "$HOME/.codebuddy/skills"
   "$HOME/.openclaw/skills" "$HOME/.trae/skills" "$HOME/.qoder/skills"
+  "$HOME/.rovo/skills"
   "$HOME/.qclaw/skills" "$HOME/.workbuddy/skills"
 )
 
@@ -529,6 +534,7 @@ ALL_AGENT_SKILLS=(
   "$HOME/.copilot/skills" "$HOME/.config/opencode/skills" "$HOME/.gemini/antigravity/skills"
   "$HOME/.cursor/skills" "$HOME/.kiro/skills" "$HOME/.codebuddy/skills"
   "$HOME/.openclaw/skills" "$HOME/.trae/skills" "$HOME/.qoder/skills"
+  "$HOME/.rovo/skills"
   "$HOME/.qclaw/skills" "$HOME/.workbuddy/skills"
 )
 
@@ -641,7 +647,7 @@ curl -s "https://api.clawhub.com/v1/skills/search?q=your-query" | python3 -m jso
 
 ### 7. Disable / Enable a Skill (global A/B switch)
 
-A single atomic rename hides one shared skill from **all 15 agents** at once, including Codex / OpenCode / Qoder / Pi which read `~/.agents/skills/` natively (they have no symlink to remove). This is how the SkillDeck GUI's "Enabled" switch works.
+A single atomic rename hides one shared skill from **all 16 agents** at once, including Codex / OpenCode / Qoder / Pi which read `~/.agents/skills/` natively (they have no symlink to remove). This is how the SkillDeck GUI's "Enabled" switch works.
 
 ```bash
 SKILL_NAME="my-skill"

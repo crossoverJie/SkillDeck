@@ -109,6 +109,7 @@ The app supports HTTPS and SOCKS5 proxies (configured in Settings). Key componen
 | Gemini CLI | `~/.gemini/skills/` | `gemini` binary | Own directory only |
 | Antigravity | `~/.gemini/antigravity/skills/` | `antigravity` binary | Own directory only |
 | OpenClaw | `~/.openclaw/skills/` | `openclaw` binary | Own directory only |
+| Rovo CLI | `~/.rovo/skills/` | `rovo` binary | Own directory only |
 
 ## Testing
 
