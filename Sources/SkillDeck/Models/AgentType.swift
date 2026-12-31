@@ -16,7 +16,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
     case codeBuddy = "codebuddy"           // CodeBuddy: Tencent Cloud AI coding assistant (https://www.codebuddy.ai)
     case trae = "trae"                       // Trae: ByteDance's AI IDE (https://trae.ai)
     case qoder = "qoder"                     // Qoder: AI coding agent (https://qoder.ai)
-    case qclaw = "qclaw"                     // QClaw: AI coding assistant (skills in ~/.qclaw/skills)
     case workbuddy = "workbuddy"             // WorkBuddy: AI coding assistant (skills in ~/.workbuddy/skills)
     // Bottom group: standalone or less frequently used agents.
     case geminiCLI = "gemini-cli"
@@ -41,7 +40,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "OpenClaw"
         case .trae: "Trae"
         case .qoder: "Qoder"
-        case .qclaw: "QClaw"
         case .workbuddy: "WorkBuddy"
         case .pi: "Pi"
         case .rovoCLI: "Rovo CLI"
@@ -64,7 +62,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "red"
         case .trae: "brightGreen"
         case .qoder: "orange"
-        case .qclaw: "mint"
         case .workbuddy: "yellow"
         case .pi: "slate"
         case .rovoCLI: "cobalt"     // #0052CC (Atlassian brand blue, distinct from Gemini CLI's "blue")
@@ -87,7 +84,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "o.circle"               // Letter O icon for OpenClaw
         case .trae: "t.circle"                     // Letter T icon for Trae
         case .qoder: "q.circle"                     // Letter Q icon for Qoder
-        case .qclaw: "hand.raised.circle"            // Hand/claw icon for QClaw
         case .workbuddy: "w.circle"                 // Letter W icon for WorkBuddy
         case .rovoCLI: "r.circle"
         case .pi: "p.circle"                        // Letter P icon for Pi
@@ -110,7 +106,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "AgentOpenClaw"
         case .trae: "AgentTrae"
         case .qoder: "AgentQoder"
-        case .qclaw, .rovoCLI: nil
+        case .rovoCLI: nil
         case .workbuddy: "AgentWorkBuddy"
         case .pi: "AgentPi"
         }
@@ -157,8 +153,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
             return "~/.trae/skills"                         // Trae AI IDE skills directory
         case .qoder:
             return "~/.qoder/skills"                        // Qoder AI coding agent skills directory
-        case .qclaw:
-            return "~/.qclaw/skills"                        // QClaw AI assistant skills directory
         case .workbuddy:
             return "~/.workbuddy/skills"                    // WorkBuddy AI assistant skills directory
         case .rovoCLI:
@@ -191,7 +185,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "~/.openclaw"
         case .trae: "~/.trae"
         case .qoder: "~/.qoder"
-        case .qclaw: "~/.qclaw"
         case .workbuddy: "~/.workbuddy"
         case .pi: "~/.pi/agent"
         case .rovoCLI: "~/.rovo"
@@ -213,7 +206,6 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .openClaw: "openclaw"
         case .trae: "trae"
         case .qoder: "qoder"
-        case .qclaw: "qclaw"
         case .workbuddy: "workbuddy"
         case .pi: "pi"
         case .rovoCLI: "rovo"

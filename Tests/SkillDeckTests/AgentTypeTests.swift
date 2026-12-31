@@ -171,26 +171,6 @@ final class AgentTypeTests: XCTestCase {
         XCTAssertTrue(agent.readsSharedCanonicalDirectory)
     }
 
-    // MARK: - QClaw Agent Properties
-
-    /// Verify all computed properties of the QClaw agent type
-    /// QClaw is an AI coding assistant with standalone directory structure
-    func testQClawProperties() {
-        let agent = AgentType.qclaw
-
-        // rawValue is used as the Codable key in lock file JSON
-        XCTAssertEqual(agent.rawValue, "qclaw")
-        XCTAssertEqual(agent.displayName, "QClaw")
-        XCTAssertEqual(agent.detectCommand, "qclaw")
-        XCTAssertEqual(agent.skillsDirectoryPath, "~/.qclaw/skills")
-        XCTAssertEqual(agent.configDirectoryPath, "~/.qclaw")
-        XCTAssertEqual(agent.iconName, "hand.raised.circle")
-        XCTAssertEqual(agent.brandColor, "mint")
-
-        // QClaw does not read other agents' directories (standalone agent)
-        XCTAssertTrue(agent.additionalReadableSkillsDirectories.isEmpty)
-    }
-
     // MARK: - WorkBuddy Agent Properties
 
     /// Verify all computed properties of the WorkBuddy agent type
@@ -314,7 +294,7 @@ final class AgentTypeTests: XCTestCase {
             AgentType.allCases.map(\.rawValue),
             [
                 "claude-code", "codex", "copilot-cli", "opencode", "pi",
-                "cursor", "kiro", "codebuddy", "trae", "qoder", "qclaw", "workbuddy",
+                "cursor", "kiro", "codebuddy", "trae", "qoder", "workbuddy",
                 "gemini-cli", "antigravity", "openclaw", "rovo-cli",
             ]
         )
@@ -325,7 +305,7 @@ final class AgentTypeTests: XCTestCase {
     /// Verify the total number of supported agents
     /// This test catches accidental removal of agent cases
     func testAllCasesCount() {
-        // 16 agents: claudeCode, codex, geminiCLI, copilotCLI, openCode, antigravity, cursor, kiro, codeBuddy, openClaw, trae, qoder, qclaw, workbuddy, pi, rovoCLI
-        XCTAssertEqual(AgentType.allCases.count, 16)
+        // 15 agents: claudeCode, codex, geminiCLI, copilotCLI, openCode, antigravity, cursor, kiro, codeBuddy, openClaw, trae, qoder, workbuddy, pi, rovoCLI
+        XCTAssertEqual(AgentType.allCases.count, 15)
     }
 }

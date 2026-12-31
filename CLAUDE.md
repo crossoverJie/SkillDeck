@@ -104,7 +104,6 @@ The app supports HTTPS and SOCKS5 proxies (configured in Settings). Key componen
 | CodeBuddy | `~/.codebuddy/skills/` | `codebuddy` binary | Own directory only |
 | Trae | `~/.trae/skills/` | `trae` binary | Own directory only |
 | Qoder | `~/.qoder/skills/` | `qoder` binary | Own → `~/.agents/skills/` (legacy compat) |
-| QClaw | `~/.qclaw/skills/` | `qclaw` binary | Own directory only |
 | WorkBuddy | `~/.workbuddy/skills/` | `workbuddy` binary | Own directory only |
 | Gemini CLI | `~/.gemini/skills/` | `gemini` binary | Own directory only |
 | Antigravity | `~/.gemini/antigravity/skills/` | `antigravity` binary | Own directory only |

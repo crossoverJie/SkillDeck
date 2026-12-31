@@ -9,7 +9,7 @@ import Foundation
 ///
 /// Why a rename (and not a directory move or unlinking symlinks)?
 /// - Every sharedGlobal skill has exactly ONE real `SKILL.md`, living at the canonical URL.
-///   All 16 agents read that single file — either through their own symlink (e.g. Claude Code)
+///   All 15 agents read that single file — either through their own symlink (e.g. Claude Code)
 ///   or by reading the shared canonical directory natively (Codex / OpenCode / Qoder / Pi).
 ///   Renaming this one file therefore hides the skill from *all* agents at once.
 /// - A `FileManager.moveItem` on the same volume is a single atomic `rename(2)`. There is no
