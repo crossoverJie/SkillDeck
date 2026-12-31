@@ -19,10 +19,10 @@
 | Feature | Description |
 |---------|-------------|
 | Auto-Detect Agents | Detects installed agents via CLI binaries and config directories |
-| Multi-Agent Support | Claude Code, Codex, Copilot CLI, OpenCode, Pi, Cursor, Kiro, CodeBuddy, Trae, Qoder, QClaw, WorkBuddy, Gemini CLI, Antigravity, OpenClaw |
+| Multi-Agent Support | Claude Code, Codex, Copilot CLI, OpenCode, Pi, Cursor, Kiro, CodeBuddy, Trae, Qoder, QClaw, WorkBuddy, Gemini CLI, Antigravity, OpenClaw, Rovo CLI |
 | Agent Status Indicators | Sidebar shows skill count per agent; uninstalled agents shown dimmed |
 | Agent Assignment | Toggle switches to install/uninstall a skill to specific agents (auto-manages symlinks) |
-| Global Disable / Enable | One switch hides a skill from **all 15 agents** at once (renames `SKILL.md` → `.SKILL.md.disabled`), keeps it visible/greyed in the list for quick A/B testing, and fully restores it on re-enable |
+| Global Disable / Enable | One switch hides a skill from **all 16 agents** at once (renames `SKILL.md` → `.SKILL.md.disabled`), keeps it visible/greyed in the list for quick A/B testing, and fully restores it on re-enable |
 | Inherited Installation Protection | Inherited cross-agent installations are labeled with their source and toggle-disabled |
 
 ### Skill Detail & Editing
@@ -101,7 +101,7 @@
 
 ### v0.1 MVP (Done)
 
-- [x] **F01 — Agent Detection**: Auto-detect installed agents (Claude Code, Codex, Copilot CLI, OpenCode, Pi, Cursor, Kiro, CodeBuddy, Trae, Qoder, QClaw, WorkBuddy, Gemini CLI, Antigravity, OpenClaw) by checking config directories and CLI binaries
+- [x] **F01 — Agent Detection**: Auto-detect installed agents (Claude Code, Codex, Copilot CLI, OpenCode, Pi, Cursor, Kiro, CodeBuddy, Trae, Qoder, QClaw, WorkBuddy, Gemini CLI, Antigravity, OpenClaw, Rovo CLI) by checking config directories and CLI binaries
 - [x] **F02 — Unified Dashboard**: Single view of all skills across agents and scopes, with symlink deduplication
 - [x] **F03 — Skill Detail View**: Parse and render SKILL.md (YAML frontmatter + markdown body)
 - [x] **F04 — Skill Deletion**: Delete skill directory + remove symlinks + update `.skill-lock.json`

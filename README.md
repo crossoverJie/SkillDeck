@@ -33,7 +33,7 @@
 
 ## Features
 
-- **Multi-Agent Support** — Claude Code, Codex, Copilot CLI, OpenCode, Pi, Cursor, Kiro, CodeBuddy, Trae, Qoder, QClaw, WorkBuddy, Gemini CLI, Antigravity, OpenClaw
+- **Multi-Agent Support** — Claude Code, Codex, Copilot CLI, OpenCode, Pi, Cursor, Kiro, CodeBuddy, Trae, Qoder, QClaw, WorkBuddy, Gemini CLI, Antigravity, OpenClaw, Rovo CLI
 - **Registry & Marketplace Browser** — Browse [skills.sh](https://skills.sh) leaderboard plus the ClawHub catalog for OpenClaw with search, sorting, and filters
 - **Unified Dashboard** — All skills in one three-pane macOS-native view
 - **Usage Insights** — Track invocation counts per skill across Codex, Claude Code, and Copilot CLI, then sort the dashboard by usage to spot and clean up skills you no longer use
@@ -41,7 +41,7 @@
 - **Update Checker** — Detect remote changes and pull updates with one click
 - **SKILL.md Editor** — Split-pane form + markdown editor with live preview
 - **Agent Assignment** — Toggle which agents a skill is installed to via symlink management
-- **Global Disable / Enable** — One switch hides a skill from all 15 agents at once (renames `SKILL.md` → `.SKILL.md.disabled`), preserving assignments for quick A/B testing and fully restoring them on re-enable. v1 limits: only canonical `~/.agents/skills/<id>` skills (external symlink targets, agent-directory skills, and real duplicate copies are refused); the hidden marker is the only copy of the content — don't delete it; avoid `npx skills update` while disabled. See [docs/FEATURES.md](docs/FEATURES.md#global-disable--enable--v1-limitations).
+- **Global Disable / Enable** — One switch hides a skill from all 16 agents at once (renames `SKILL.md` → `.SKILL.md.disabled`), preserving assignments for quick A/B testing and fully restoring them on re-enable. v1 limits: only canonical `~/.agents/skills/<id>` skills (external symlink targets, agent-directory skills, and real duplicate copies are refused); the hidden marker is the only copy of the content — don't delete it; avoid `npx skills update` while disabled. See [docs/FEATURES.md](docs/FEATURES.md#global-disable--enable--v1-limitations).
 - **App Settings** — Configure global app fonts and proxy networking (HTTPS / SOCKS5, Keychain-backed credentials, bypass list)
 - **Localization** — Full English and Simplified Chinese interface support with in-app language switching
 - **Inline Translation** — Automatic Chinese translation of skill documentation paragraphs when UI language is set to Chinese (requires macOS 26+)
@@ -107,6 +107,7 @@ swift test
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli) | `~/.gemini/skills/` | `gemini` binary + `~/.gemini/` dir | Own directory only |
 | [Antigravity](https://antigravity.google) | `~/.gemini/antigravity/skills/` | `antigravity` binary | Own directory only |
 | [OpenClaw](https://openclaw.ai) | `~/.openclaw/skills/` | `openclaw` binary | Own directory only |
+| [Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) | `~/.rovo/skills/` | `rovo` binary | Own directory only |
 
 ## Architecture
 

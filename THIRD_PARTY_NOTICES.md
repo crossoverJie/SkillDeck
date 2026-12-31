@@ -10,7 +10,7 @@ All bundled Agent logos except WorkBuddy come from
 (lobehub's "Pi Agent" icon for https://pi.dev). The WorkBuddy icon is taken
 from [magpie](https://github.com/yetone/magpie), so the magpie notice below applies
 only to `Resources/AgentIcons/AgentWorkBuddy.svg`. Agents without a bundled logo
-(currently QClaw) fall back to an SF Symbol and use no third-party asset.
+(currently QClaw and Rovo CLI) fall back to an SF Symbol and use no third-party asset.
 
 The `docs/agent-icons/` copies used by the landing page are recoloured derivatives
 of these same icons (the WorkBuddy copy is derived from the magpie artwork) and are

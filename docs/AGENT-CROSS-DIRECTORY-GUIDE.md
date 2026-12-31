@@ -33,6 +33,7 @@ Cursor       → ~/.cursor/skills/
 Kiro         → ~/.kiro/skills/
 CodeBuddy    → ~/.codebuddy/skills/
 OpenClaw     → ~/.openclaw/skills/
+Rovo CLI     → ~/.rovo/skills/
 Qoder        → ~/.qoder/skills/
 Pi           → ~/.pi/agent/skills/
 ```
