@@ -247,7 +247,7 @@ final class AgentTypeTests: XCTestCase {
         XCTAssertEqual(agent.configDirectoryPath, "~/.rovo")
         XCTAssertEqual(agent.skillsDirectoryPath, "~/.rovo/skills")
         XCTAssertEqual(agent.iconName, "r.circle")
-        XCTAssertEqual(agent.brandColor, "blue")
+        XCTAssertEqual(agent.brandColor, "cobalt")
 
         // A Rovo assignment needs its own link to a SkillDeck-managed skill.
         XCTAssertTrue(agent.additionalReadableSkillsDirectories.isEmpty)

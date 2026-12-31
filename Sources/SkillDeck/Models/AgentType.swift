@@ -67,7 +67,7 @@ enum AgentType: String, CaseIterable, Identifiable, Codable, Sendable {
         case .qclaw: "mint"
         case .workbuddy: "yellow"
         case .pi: "slate"
-        case .rovoCLI: "blue"
+        case .rovoCLI: "cobalt"     // #0052CC (Atlassian brand blue, distinct from Gemini CLI's "blue")
         }
     }
 
