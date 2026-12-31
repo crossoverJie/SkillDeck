@@ -8,7 +8,7 @@ final class AgentIconTests: XCTestCase {
     func testAgentsHaveBundledBrandIcons() {
         for agent in AgentType.allCases {
             guard let name = agent.iconResourceName else {
-                XCTAssertTrue([AgentType.qclaw, .rovoCLI].contains(agent), "Unexpected agent without a brand icon")
+                XCTAssertTrue([AgentType.rovoCLI].contains(agent), "Unexpected agent without a brand icon")
                 continue
             }
 
